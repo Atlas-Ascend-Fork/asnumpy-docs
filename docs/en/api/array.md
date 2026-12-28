@@ -186,7 +186,7 @@ Allocate an uninitialized array with dimensions copied from the input.
 
 **Arguments**
 - `prototype` (ArrayLike): Array whose shape is used for the output.
-- `dtype` (DTypeLike): Desired data type of the output array. The native binding declares no default, so this argument must be provided on every call: omitting it (i.e. passing None) is rejected. To keep the input dtype, pass `dtype=a.dtype` explicitly as in the example.
+- `dtype` (DTypeLike): Data type of the output array. Pass it explicitly. The binding declares a default of `None`, which the current `py::dtype` parameter rejects. To use the input dtype, pass `dtype=prototype.dtype`.
 
 **Returns**
 - `asnumpy.ndarray`: Array with uninitialized values and same shape as `prototype`.
@@ -198,8 +198,8 @@ Allocate an uninitialized array with dimensions copied from the input.
 ```python
 >>> import numpy as np
 >>> import asnumpy as ap
->>> a = ap.ndarray.from_numpy(np.array([[1, 2], [3, 4]], dtype=np.int32))
->>> ap.empty_like(a, dtype=a.dtype).to_numpy()
+>>> prototype = ap.ndarray.from_numpy(np.array([[1, 2], [3, 4]], dtype=np.int32))
+>>> ap.empty_like(prototype, dtype=prototype.dtype).to_numpy()
 array([[... , ...],
        [... , ...]], dtype=int32)
 ```
@@ -282,10 +282,11 @@ Return a ones-filled array with dimensions matching the input.
 
 **Arguments**
 - `other` (ArrayLike): Array whose shape is used for output.
-- `dtype` (DTypeLike): Desired data type of the output array. The native binding declares no default, so omitting it (i.e. passing None) is rejected; the result dtype is always the supplied `dtype`, never `other`'s. To preserve the input dtype, pass `dtype=x.dtype` explicitly as in the example.
+- `dtype` (DTypeLike): Data type of the output array. Pass it explicitly. The Python wrapper defaults to `None`, which the native `py::dtype` parameter rejects. The result uses the supplied `dtype`. To use the input dtype, pass `dtype=x.dtype` as in the example.
 
 **Returns**
-- `asnumpy.ndarray`: Array of ones with same shape (and optionally dtype) as `other`.
+
+- `asnumpy.ndarray`: An array of ones with the same shape as `other` and the supplied `dtype`.
 
 ::: tip
 Current test coverage shows that `ones_like` is validated for `float32`, `float64`, common signed integers, `uint8`, and `bool`; not every NumPy dtype is currently validated.

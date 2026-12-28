@@ -183,7 +183,7 @@ asnumpy.empty_like(prototype: ArrayLike, dtype: DTypeLike) -> ndarray
 
 **参数**
 - `prototype` (ArrayLike): 用于输出形状的数组。
-- `dtype` (DTypeLike): 输出数组的所需数据类型。native 绑定未为该参数设置默认值，因此每次调用都必须显式传入；省略（即传入 None）会被拒绝。若需保留输入类型，请像示例一样显式传入 `dtype=a.dtype`。
+- `dtype` (DTypeLike): 输出数组的数据类型，调用时需显式传入。绑定声明的默认值是 `None`，但当前的 `py::dtype` 参数会拒绝该值。若需使用输入类型，请传入 `dtype=prototype.dtype`。
 
 **返回值**
 - `asnumpy.ndarray`: 具有未初始化值且与 `prototype` 形状相同的数组。
@@ -195,8 +195,8 @@ asnumpy.empty_like(prototype: ArrayLike, dtype: DTypeLike) -> ndarray
 ```python
 >>> import numpy as np
 >>> import asnumpy as ap
->>> a = ap.ndarray.from_numpy(np.array([[1, 2], [3, 4]], dtype=np.int32))
->>> ap.empty_like(a, dtype=a.dtype).to_numpy()
+>>> prototype = ap.ndarray.from_numpy(np.array([[1, 2], [3, 4]], dtype=np.int32))
+>>> ap.empty_like(prototype, dtype=prototype.dtype).to_numpy()
 array([[... , ...],
        [... , ...]], dtype=int32)
 ```
@@ -278,10 +278,11 @@ asnumpy.ones_like(other: ArrayLike, dtype: DTypeLike) -> ndarray
 
 **参数**
 - `other` (ArrayLike): 用于输出形状的数组。
-- `dtype` (DTypeLike): 输出数组的所需数据类型。native 绑定未为该参数设置默认值，省略（即传入 None）会被拒绝；结果 dtype 始终取自传入的 `dtype`，不会继承 `other` 的 dtype。若需保留输入类型，请像示例一样显式传入 `dtype=x.dtype`。
+- `dtype` (DTypeLike): 输出数组的数据类型，调用时需显式传入。Python 包装层的默认值为 `None`，该值会被原生绑定的 `py::dtype` 参数拒绝。结果 dtype 始终取自传入的 `dtype`。若需沿用输入类型，请像示例一样传入 `dtype=x.dtype`。
 
 **返回值**
-- `asnumpy.ndarray`: 与 `other` 形状相同（以及可选的 dtype）的 1 数组。
+
+- `asnumpy.ndarray`: 与 `other` 形状相同、使用所传 `dtype` 且填充为 1 的数组。
 
 ::: tip
 当前测试覆盖表明，`ones_like` 已验证支持 `float32`、`float64`、常见带符号整数、`uint8` 与 `bool`；并非所有 NumPy dtype 都已在当前实现中验证支持。
