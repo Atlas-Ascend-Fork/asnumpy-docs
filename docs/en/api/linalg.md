@@ -324,6 +324,7 @@ Return both the sign and natural logarithm of a matrix's determinant for numeric
 
 **Returns**
 - `tuple`: Returns `(sign, logdet)`, where `sign` is the sign of the determinant and `logdet` is the natural logarithm of its absolute value.
+- The native path returns AsNumpy arrays. The NumPy fallback returns NumPy scalars for a single matrix or `numpy.ndarray` values for a batch.
 
 ::: tip
 Current tests cover regular square matrices, singular matrices, batched matrices, `float32`/`float64` precision, and empty-matrix inputs. Note that empty-matrix inputs are marked `xfail` in the test suite, which means they are tracked as known failing cases rather than stable support. For floating-point inputs containing `nan` or `inf`, the current implementation falls back to NumPy.

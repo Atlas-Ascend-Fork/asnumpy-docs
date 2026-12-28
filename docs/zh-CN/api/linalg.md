@@ -324,6 +324,7 @@ asnumpy.linalg.slogdet(a: ArrayLike) -> tuple
 
 **返回值**
 - `tuple`: 返回 `(sign, logdet)`，其中 `sign` 表示行列式符号，`logdet` 表示行列式绝对值的自然对数。
+- 原生路径返回 AsNumpy 数组。NumPy 回退路径对单个矩阵返回 NumPy 标量，对批量矩阵返回 `numpy.ndarray`。
 
 ::: tip
 当前测试覆盖了普通方阵、奇异矩阵、批量矩阵、`float32`/`float64` 精度以及空矩阵输入场景。需要注意的是，空矩阵输入在测试文件中以 `xfail` 标记，表示该场景当前被记录为已知不通过，而不是稳定支持。对于包含 `nan` 或 `inf` 的浮点输入，当前实现会回退到 NumPy 计算。
