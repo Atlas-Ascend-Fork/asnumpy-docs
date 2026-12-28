@@ -66,6 +66,7 @@ asnumpy-docs/
 │   │   │   ├── index.md
 │   │   │   ├── ndarray.md
 │   │   │   ├── array.md
+│   │   │   ├── dtype.md
 │   │   │   ├── math.md
 │   │   │   ├── linalg.md
 │   │   │   ├── logic.md
@@ -104,7 +105,7 @@ asnumpy-docs/
 | Section | Description |
 |---------|-------------|
 | **Guide** | Introduction, Quick Start, Installation, Basic Usage, Architecture, Benchmarks, FAQ |
-| **API Reference** | ndarray, Array Operations, Math, Linear Algebra, Logic, Random, Sorting, I/O, CANN Interface |
+| **API Reference** | ndarray, Array Operations, Data Types, Math, Linear Algebra, Statistics, Logic, Random, Sorting, Neural Network, I/O, CANN Interface, Utilities |
 | **Developer** | Developer Guide for contributors |
 
 ## Contributing
