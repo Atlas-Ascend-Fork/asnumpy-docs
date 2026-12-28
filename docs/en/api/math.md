@@ -243,6 +243,7 @@ This function computes the hypotenuse for the legs `x1` and `x2`. It is mathemat
 **Examples**
 ```python
 >>> import asnumpy as ap
+>>> import numpy as np
 >>> a = ap.ndarray.from_numpy(np.array([3.0, 4.0], dtype=np.float32))
 >>> b = ap.ndarray.from_numpy(np.array([4.0, 3.0], dtype=np.float32))
 >>> ap.hypot(a, b).to_numpy()

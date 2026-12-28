@@ -243,6 +243,7 @@ asnumpy.hypot(x1: ArrayLike, x2: ArrayLike) -> ndarray
 **示例**
 ```python
 >>> import asnumpy as ap
+>>> import numpy as np
 >>> a = ap.ndarray.from_numpy(np.array([3.0, 4.0], dtype=np.float32))
 >>> b = ap.ndarray.from_numpy(np.array([4.0, 3.0], dtype=np.float32))
 >>> ap.hypot(a, b).to_numpy()
