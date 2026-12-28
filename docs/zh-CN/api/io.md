@@ -97,7 +97,7 @@ asnumpy.load(file, mmap_mode=None, allow_pickle=False, **kwargs)
 **参数**
 - `file` (str 或类文件对象): 加载的文件路径。
 - `mmap_mode` ({None, 'r+', 'r', 'w+', 'c'}, 可选): 内存映射模式。如果不为 None，文件在主机端进行内存映射。注意内存映射操作在主机内存上，而非设备内存。
-- `allow_pickle` (bool, 默认 False): 是否允许加载 pickle 对象数组。
+- `allow_pickle` (bool, 默认 False): 传给 `numpy.load`，控制主机端的 pickle 读取。对象数组无法复制到设备，即使设置了 `allow_pickle=True`。`.npy` 在加载时受此限制，`.npz` 在访问各个数组时受此限制。参见[支持的数据类型](dtype.md)。
 - `**kwargs`: 传递给 numpy.load 的额外关键字参数。
 
 **返回值**

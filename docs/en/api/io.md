@@ -97,7 +97,7 @@ For `.npz` files, returns a lazy-loading container that works like a dictionary.
 **Arguments**
 - `file` (str or file-like): File path to load from.
 - `mmap_mode` ({None, 'r+', 'r', 'w+', 'c'}, optional): Memory mapping mode. If not None, the file is memory-mapped on the host side. Note that memory mapping operates on host memory, not device memory.
-- `allow_pickle` (bool, default False): Whether to allow loading pickled object arrays.
+- `allow_pickle` (bool, default False): Forwarded to `numpy.load` to control pickle decoding on the host. Object arrays cannot be copied to the device, even with `allow_pickle=True`. This applies to `.npy` on load and to individual `.npz` members when accessed. See [supported data types](dtype.md).
 - `**kwargs`: Additional keyword arguments passed to numpy.load.
 
 **Returns**
