@@ -55,9 +55,36 @@ This function copies the data from the host (CPU) to the device (NPU).
 <class 'numpy.ndarray'>
 >>> type(x_npu)
 <class 'asnumpy.utils.ndarray'>
+>>> x_npu.shape
+(3,)
+>>> x_npu.dtype
+dtype('int64')
 ```
 
 ## Properties
+
+**Examples**
+
+The following array has two rows and three columns. Its `float32` elements
+occupy four bytes each, so the array holds 24 bytes of data. The byte strides
+reflect its C-contiguous layout.
+
+```python
+>>> import asnumpy as ap
+>>> x = ap.zeros((2, 3), dtype=ap.float32)
+>>> x.shape
+(2, 3)
+>>> x.dtype
+dtype('float32')
+>>> x.ndim
+2
+>>> x.itemsize
+4
+>>> x.nbytes
+24
+>>> x.strides
+(12, 4)
+```
 
 ### asnumpy.ndarray.shape
 
@@ -176,6 +203,12 @@ This function copies the data from the device (NPU) to the host (CPU).
 >>> x_cpu = x_npu.to_numpy()
 >>> type(x_cpu)
 <class 'numpy.ndarray'>
+>>> x_cpu
+array([0., 0., 0.], dtype=float32)
+>>> x_cpu.shape
+(3,)
+>>> x_cpu.dtype
+dtype('float32')
 ```
 
 ### asnumpy.ndarray.astype
@@ -203,6 +236,13 @@ Return the array cast to the given dtype; the cast is performed on the device.
 ```python
 >>> import asnumpy as ap
 >>> x = ap.ones(3, dtype=ap.float32)
->>> x.astype(ap.int32).to_numpy()
+>>> y = x.astype(ap.int32)
+>>> y.to_numpy()
 array([1, 1, 1], dtype=int32)
+>>> y.shape
+(3,)
+>>> y.dtype
+dtype('int32')
+>>> x.dtype
+dtype('float32')
 ```

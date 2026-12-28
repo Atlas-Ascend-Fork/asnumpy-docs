@@ -45,9 +45,35 @@ asnumpy.ndarray.from_numpy(host_data: numpy.ndarray) -> "ndarray"
 <class 'numpy.ndarray'>
 >>> type(x_npu)
 <class 'asnumpy.utils.ndarray'>
+>>> x_npu.shape
+(3,)
+>>> x_npu.dtype
+dtype('int64')
 ```
 
 ## 属性
+
+**示例**
+
+以下数组有两行三列，每个 `float32` 元素占用 4 字节，数组数据共占用 24 字节。
+字节步长对应数组的 C 连续布局。
+
+```python
+>>> import asnumpy as ap
+>>> x = ap.zeros((2, 3), dtype=ap.float32)
+>>> x.shape
+(2, 3)
+>>> x.dtype
+dtype('float32')
+>>> x.ndim
+2
+>>> x.itemsize
+4
+>>> x.nbytes
+24
+>>> x.strides
+(12, 4)
+```
 
 ### asnumpy.ndarray.shape
 
@@ -166,6 +192,12 @@ asnumpy.ndarray.to_numpy() -> numpy.ndarray
 >>> x_cpu = x_npu.to_numpy()
 >>> type(x_cpu)
 <class 'numpy.ndarray'>
+>>> x_cpu
+array([0., 0., 0.], dtype=float32)
+>>> x_cpu.shape
+(3,)
+>>> x_cpu.dtype
+dtype('float32')
 ```
 
 ### asnumpy.ndarray.astype
@@ -193,6 +225,13 @@ asnumpy.ndarray.astype(dtype, order="K", casting="unsafe", subok=True, copy=True
 ```python
 >>> import asnumpy as ap
 >>> x = ap.ones(3, dtype=ap.float32)
->>> x.astype(ap.int32).to_numpy()
+>>> y = x.astype(ap.int32)
+>>> y.to_numpy()
 array([1, 1, 1], dtype=int32)
+>>> y.shape
+(3,)
+>>> y.dtype
+dtype('int32')
+>>> x.dtype
+dtype('float32')
 ```
