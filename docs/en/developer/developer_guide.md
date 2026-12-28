@@ -608,10 +608,10 @@ def test_func(n):
 
 ### Build Project
 
-Install and build the project in development mode:
+After completing the [installation prerequisites](../guide/installation.md#prerequisites), run the following command from the AsNumpy repository root. The `test` extra installs pytest and the project's test dependencies alongside the editable package:
 
 ```bash
-pip install -e .
+python -m pip install -e ".[test]"
 ```
 
 ### Run Tests
@@ -619,46 +619,46 @@ pip install -e .
 #### Run All Tests
 
 ```bash
-pytest tests/
+python -m pytest tests/
 ```
 
 #### Run Specific Module Tests
 
 ```bash
 # Math module tests
-pytest tests/asnumpy_tests/math_tests/
+python -m pytest tests/asnumpy_tests/math_tests/
 ```
 
 #### Run Single Test
 
 ```bash
 # Run specific test file
-pytest tests/asnumpy_tests/math_tests/test_other_special_functions.py
+python -m pytest tests/asnumpy_tests/math_tests/test_other_special_functions.py
 
 # Run specific test function
-pytest tests/asnumpy_tests/math_tests/test_other_special_functions.py::test_sinc_basic
+python -m pytest tests/asnumpy_tests/math_tests/test_other_special_functions.py::test_sinc_basic
 ```
 
 ## Appendix: Common Commands Reference
 
 ```bash
-# Install project
-pip install -e .
+# Install project and test dependencies
+python -m pip install -e ".[test]"
 
 # Run all tests
-pytest tests/
+python -m pytest tests/
 
 # Run specific test
-pytest tests/asnumpy_tests/math_tests/test_other_special_functions.py
+python -m pytest tests/asnumpy_tests/math_tests/test_other_special_functions.py
 
 # Verbose output
-pytest -v
+python -m pytest -v
 
 # Show print output
-pytest -s
+python -m pytest -s
 
 # Clean and reinstall
-pip uninstall asnumpy -y && pip install -e .
+python -m pip uninstall asnumpy -y && python -m pip install -e ".[test]"
 ```
 
 ## Reference Resources

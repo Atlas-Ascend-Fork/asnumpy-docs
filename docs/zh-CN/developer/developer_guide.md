@@ -608,10 +608,10 @@ def test_func(n):
 
 ### 编译项目
 
-在开发模式下安装和编译项目：
+完成[安装前准备](../guide/installation.md#安装前准备)后，在 AsNumpy 源码仓库根目录执行以下命令。`test` 可选依赖会随开发模式安装一并安装 pytest 及项目测试依赖：
 
 ```bash
-pip install -e .
+python -m pip install -e ".[test]"
 ```
 
 ### 运行测试
@@ -619,46 +619,46 @@ pip install -e .
 #### 运行所有测试
 
 ```bash
-pytest tests/
+python -m pytest tests/
 ```
 
 #### 运行特定模块测试
 
 ```bash
 # 数学模块测试
-pytest tests/asnumpy_tests/math_tests/
+python -m pytest tests/asnumpy_tests/math_tests/
 ```
 
 #### 运行单个测试
 
 ```bash
 # 运行特定测试文件
-pytest tests/asnumpy_tests/math_tests/test_other_special_functions.py
+python -m pytest tests/asnumpy_tests/math_tests/test_other_special_functions.py
 
 # 运行特定测试函数
-pytest tests/asnumpy_tests/math_tests/test_other_special_functions.py::test_sinc_basic
+python -m pytest tests/asnumpy_tests/math_tests/test_other_special_functions.py::test_sinc_basic
 ```
 
 ## 附录：常用命令速查
 
 ```bash
-# 安装项目
-pip install -e .
+# 安装项目及测试依赖
+python -m pip install -e ".[test]"
 
 # 运行所有测试
-pytest tests/
+python -m pytest tests/
 
 # 运行特定测试
-pytest tests/asnumpy_tests/math_tests/test_other_special_functions.py
+python -m pytest tests/asnumpy_tests/math_tests/test_other_special_functions.py
 
 # 详细输出
-pytest -v
+python -m pytest -v
 
 # 显示打印输出
-pytest -s
+python -m pytest -s
 
 # 清理并重新安装
-pip uninstall asnumpy -y && pip install -e .
+python -m pip uninstall asnumpy -y && python -m pip install -e ".[test]"
 ```
 
 ## 参考资源
