@@ -1691,7 +1691,8 @@ This function rounds each element in `x` to the given number of decimals. It is 
 - `ndarray`: An array of the same type as `x`, containing the rounded values.
 
 **See Also**
-- [`numpy.round_`](https://numpy.org/doc/stable/reference/generated/numpy.round_.html)
+
+- [`numpy.round`](https://numpy.org/doc/stable/reference/generated/numpy.round.html)
 - [`asnumpy.around`](#asnumpy-around)
 - [`asnumpy.ceil`](#asnumpy-ceil)
 - [`asnumpy.floor`](#asnumpy-floor)

@@ -1691,7 +1691,8 @@ asnumpy.round_(x: ArrayLike, decimals: int = 0, dtype: DTypeLike = None) -> ndar
 - `ndarray`: 与 `x` 类型相同的数组，包含舍入后的值。
 
 **另请参阅**
-- [`numpy.round_`](https://numpy.org/doc/stable/reference/generated/numpy.round_.html)
+
+- [`numpy.round`](https://numpy.org/doc/stable/reference/generated/numpy.round.html)
 - [`asnumpy.around`](#asnumpy-around)
 - [`asnumpy.ceil`](#asnumpy-ceil)
 - [`asnumpy.floor`](#asnumpy-floor)
