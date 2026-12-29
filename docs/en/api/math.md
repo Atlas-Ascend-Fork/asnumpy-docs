@@ -2140,7 +2140,7 @@ asnumpy.cross(a: ArrayLike, b: ArrayLike, axis: AxisOptional = None) -> ndarray
 
 Calculate the cross product of two vectors.
 
-This function computes the vector cross product of `a` and `b`. It operates on vectors defined by the last axis (or a specified axis), supporting dimensions of 2 or 3.
+The vector axis must have length 3 after broadcasting. For an array of shape `(2, 3)`, use `axis=-1` for two vectors. For shape `(3, 2)`, use `axis=0`. Two-component vectors are unsupported.
 
 **Arguments**
 - `a` (ArrayLike): Components of the first vector(s).
@@ -2161,6 +2161,12 @@ This function computes the vector cross product of `a` and `b`. It operates on v
 >>> y = ap.ndarray.from_numpy(np.array([4, 5, 6], dtype=np.int32))
 >>> ap.cross(x, y, axis=-1).to_numpy()
 array([-3,  6, -3], dtype=int32)
+>>> a = ap.ndarray.from_numpy(np.array([[1, 0], [0, 1], [0, 0]], dtype=np.float32))
+>>> b = ap.ndarray.from_numpy(np.array([[0, 0], [1, 0], [0, 1]], dtype=np.float32))
+>>> ap.cross(a, b, axis=0).to_numpy()
+array([[0., 1.],
+       [0., 0.],
+       [1., 0.]], dtype=float32)
 ```
 
 ## Extrema Finding

@@ -2146,7 +2146,7 @@ asnumpy.cross(a: ArrayLike, b: ArrayLike, axis: AxisOptional = None) -> ndarray
 
 计算两个向量的叉积。
 
-此函数计算 `a` 和 `b` 的向量叉积。它在由最后一个轴（或指定轴)定义的向量上操作，支持 2 或 3 维。
+广播后，向量所在轴的长度必须为 3。例如，形状为 `(2, 3)` 时，指定 `axis=-1` 可逐行计算两个向量的叉积。形状为 `(3, 2)` 时，指定 `axis=0` 可逐列计算。不支持只有两个分量的向量。
 
 **参数**
 - `a` (ArrayLike): 第一个向量的分量。
@@ -2167,6 +2167,12 @@ asnumpy.cross(a: ArrayLike, b: ArrayLike, axis: AxisOptional = None) -> ndarray
 >>> y = ap.ndarray.from_numpy(np.array([4, 5, 6], dtype=np.int32))
 >>> ap.cross(x, y, axis=-1).to_numpy()
 array([-3,  6, -3], dtype=int32)
+>>> a = ap.ndarray.from_numpy(np.array([[1, 0], [0, 1], [0, 0]], dtype=np.float32))
+>>> b = ap.ndarray.from_numpy(np.array([[0, 0], [1, 0], [0, 1]], dtype=np.float32))
+>>> ap.cross(a, b, axis=0).to_numpy()
+array([[0., 1.],
+       [0., 0.],
+       [1., 0.]], dtype=float32)
 ```
 
 ## 极值查找
