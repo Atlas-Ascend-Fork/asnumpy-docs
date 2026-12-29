@@ -1874,9 +1874,9 @@ asnumpy.prod(a: ArrayLike, axis: AxisOptional = None, keepdims: bool = False, dt
 
 **参数**
 - `a` (ArrayLike): 输入数组。
-- `axis` (int 或 int 序列, 可选): 操作的轴。默认返回展平数组的乘积。
-- `keepdims` (bool, 可选): 如果为 True，则缩减的轴在结果中保留为大小为一的维度。
-- `dtype` (DTypeLike, 可选): 返回数组的类型以及元素相乘的累加器的类型。
+- `axis` (int, 可选): 指定单个整数轴进行归约。默认为 `None`，对整个数组归约并返回 Python 标量。
+- `keepdims` (bool, 可选): 指定整数轴时，设为 `True` 可保留长度为 1 的归约维度。`axis=None` 时忽略此参数。
+- `dtype` (DTypeLike, 可选): 指定沿单个轴归约时使用的数据类型。`axis=None` 时忽略此参数。
 
 **返回值**
 - `ndarray 或 标量`: 乘积。
@@ -1909,8 +1909,9 @@ asnumpy.sum(a: ArrayLike, axis: AxisOptional = None, keepdims: bool = False, dty
 
 **参数**
 - `a` (ArrayLike): 输入数组。
-- `axis` (int 或 int 序列, 可选): 操作的轴。默认返回展平数组的和。如果 `keepdims` 为 True， 则缩减的轴在结果中保留为大小为一的维度。
-- `dtype` (DTypeLike, 可选): 返回数组和累加器的数据类型。
+- `axis` (int, 可选): 指定单个整数轴进行归约。默认为 `None`，对整个数组归约并返回 Python 标量。
+- `keepdims` (bool, 可选): 指定整数轴时，设为 `True` 可保留长度为 1 的归约维度。`axis=None` 时忽略此参数。
+- `dtype` (DTypeLike, 可选): 指定沿单个轴归约时使用的数据类型。`axis=None` 时忽略此参数。
 
 **返回值**
 - `ndarray 或 标量`: 和。
@@ -1945,8 +1946,9 @@ asnumpy.nanprod(a: ArrayLike, axis: AxisOptional = None, keepdims: bool = False,
 
 **参数**
 - `a` (ArrayLike): 输入数组。
-- `axis` (int 或 int 序列, 可选): 操作的轴。默认返回展平数组的乘积。。 如果 `keepdims` 为 True, 则缩减的轴在结果中保留为大小为一的维度。
-- `dtype` (DTypeLike, 可选): 返回数组和累加器的数据类型。
+- `axis` (int, 可选): 指定单个整数轴进行归约。默认为 `None`，对整个数组归约并返回 Python 标量。
+- `keepdims` (bool, 可选): 指定整数轴时，设为 `True` 可保留长度为 1 的归约维度。`axis=None` 时忽略此参数。
+- `dtype` (DTypeLike, 可选): 指定沿单个轴归约时使用的数据类型。`axis=None` 时忽略此参数。
 
 **返回值**
 - `ndarray 或 标量`: 乘积，将 NaN 觪为 1。
@@ -1978,8 +1980,9 @@ asnumpy.nansum(a: ArrayLike, axis: AxisOptional = None, keepdims: bool = False, 
 
 **参数**
 - `a` (ArrayLike): 输入数组。
-- `axis` (int 或 int 序列, 可选): 操作的轴。默认返回展平数组的和。如果 `keepdims` 为 True, 则缩减的轴在结果中保留为大小为一的维度。
-- `dtype` (DTypeLike, 可选): 返回数组和累加器的数据类型。
+- `axis` (int, 可选): 指定单个整数轴进行归约。默认为 `None`，对整个数组归约并返回 Python 标量。
+- `keepdims` (bool, 可选): 指定整数轴时，设为 `True` 可保留长度为 1 的归约维度。`axis=None` 时忽略此参数。
+- `dtype` (DTypeLike, 可选): 指定沿单个轴归约时使用的数据类型。`axis=None` 时忽略此参数。
 
 **返回值**
 - `ndarray or 标量`: 和（将 NaN 视为 0）。
@@ -2319,8 +2322,8 @@ asnumpy.max(a: ArrayLike, axis: AxisOptional = None, keepdims: bool = False) -> 
 
 **参数**
 - `a` (ArrayLike): 输入数据。
-- `axis` (int, 可选): 操作的轴。原生绑定只接受单个整数轴；默认对展平后的输入做归约。
-- `keepdims` (bool, 可选): 如果设置为 True，则缩减的轴在结果中保留为大小为一的维度。
+- `axis` (int, 可选): 指定单个整数轴进行归约。默认为 `None`，对整个数组归约并返回 Python 标量。
+- `keepdims` (bool, 可选): 指定整数轴时，设为 `True` 可保留长度为 1 的归约维度。`axis=None` 时忽略此参数。
 
 **返回值**
 - `ndarray 或 标量`: `a` 的最大值。
@@ -2354,8 +2357,8 @@ asnumpy.amax(a: ArrayLike, axis: AxisOptional = None, keepdims: bool = False) ->
 
 **参数**
 - `a` (ArrayLike): 输入数据。
-- `axis` (int, 可选): 操作的轴。原生绑定只接受单个整数轴；默认对展平后的输入做归约。
-- `keepdims` (bool, 可选): 如果设置为 True，则缩减的轴在结果中保留为大小为一的维度。
+- `axis` (int, 可选): 指定单个整数轴进行归约。默认为 `None`，对整个数组归约并返回 Python 标量。
+- `keepdims` (bool, 可选): 指定整数轴时，设为 `True` 可保留长度为 1 的归约维度。`axis=None` 时忽略此参数。
 
 **返回值**
 - `ndarray 或 标量`: `a` 的最大值。
@@ -2389,8 +2392,8 @@ asnumpy.nanmax(a: ArrayLike, axis: AxisOptional = None, keepdims: bool = False) 
 
 **参数**
 - `a` (ArrayLike): 输入数据。
-- `axis` (int, 可选): 操作的轴。原生绑定只接受单个整数轴；默认对展平后的输入做归约。
-- `keepdims` (bool, 可选): 如果设置为 True，则缩减的轴在结果中保留为大小为一的维度。
+- `axis` (int, 可选): 指定单个整数轴进行归约。默认为 `None`，对整个数组归约并返回 Python 标量。
+- `keepdims` (bool, 可选): 指定整数轴时，设为 `True` 可保留长度为 1 的归约维度。`axis=None` 时忽略此参数。
 
 **返回值**
 - `ndarray 或 标量`: `a` 的最大值。
@@ -2421,8 +2424,8 @@ asnumpy.nanmin(a: ArrayLike, axis: AxisOptional = None, keepdims: bool = False) 
 
 **参数**
 - `a` (ArrayLike): 输入数据。
-- `axis` (int, 可选): 操作的轴。原生绑定只接受单个整数轴；默认对展平后的输入做归约。
-- `keepdims` (bool, 可选): 如果设置为 True，则缩减的轴在结果中保留为大小为一的维度。
+- `axis` (int, 可选): 指定单个整数轴进行归约。默认为 `None`，对整个数组归约并返回 Python 标量。
+- `keepdims` (bool, 可选): 指定整数轴时，设为 `True` 可保留长度为 1 的归约维度。`axis=None` 时忽略此参数。
 
 **返回值**
 - `ndarray 或 标量`: `a` 的最小值。
@@ -2455,8 +2458,8 @@ asnumpy.min(a: ArrayLike, axis: AxisOptional = None, keepdims: bool = False) -> 
 
 **参数**
 - `a` (ArrayLike): 输入数据。
-- `axis` (int, 可选): 操作的轴。原生绑定只接受单个整数轴；默认对展平后的输入做归约。
-- `keepdims` (bool, 可选): 如果设置为 True，则缩减的轴在结果中保留为大小为一的维度。
+- `axis` (int, 可选): 指定单个整数轴进行归约。默认为 `None`，对整个数组归约并返回 Python 标量。
+- `keepdims` (bool, 可选): 指定整数轴时，设为 `True` 可保留长度为 1 的归约维度。`axis=None` 时忽略此参数。
 
 **返回值**
 - `ndarray 或 标量`: `a` 的最小值。
@@ -2490,8 +2493,8 @@ asnumpy.amin(a: ArrayLike, axis: AxisOptional = None, keepdims: bool = False) ->
 
 **参数**
 - `a` (ArrayLike): 输入数据。
-- `axis` (int, 可选): 操作的轴。原生绑定只接受单个整数轴；默认对展平后的输入做归约。
-- `keepdims` (bool, 可选): 如果设置为 True，则缩减的轴在结果中保留为大小为一的维度。
+- `axis` (int, 可选): 指定单个整数轴进行归约。默认为 `None`，对整个数组归约并返回 Python 标量。
+- `keepdims` (bool, 可选): 指定整数轴时，设为 `True` 可保留长度为 1 的归约维度。`axis=None` 时忽略此参数。
 
 **返回值**
 - `ndarray 或 标量`: `a` 的最小值。

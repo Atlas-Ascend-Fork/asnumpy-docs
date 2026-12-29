@@ -1874,9 +1874,9 @@ Tests cover the `axis` reduction, and a no-axis global product is also exercised
 
 **Arguments**
 - `a` (ArrayLike): Input array.
-- `axis` (int or sequence of ints, optional): Axis or axes along which to operate. By default, the product of the flattened array is returned.
-- `keepdims` (bool, optional): If True, the axes which are reduced are left in the result as dimensions with size one.
-- `dtype` (DTypeLike, optional): The type of the returned array and of the accumulator in which the elements are multiplied.
+- `axis` (int, optional): Pass a single integer to reduce along one axis. With `axis=None` (default), the result is a Python scalar.
+- `keepdims` (bool, optional): With an integer axis, `True` keeps the reduced dimension at size one. Ignored when `axis=None`.
+- `dtype` (DTypeLike, optional): Requested dtype for a single-axis reduction. Ignored when `axis=None`.
 
 **Returns**
 - `ndarray or scalar`: The product of the elements.
@@ -1908,9 +1908,9 @@ Current test coverage requires explicitly specifying the `axis` parameter. Integ
 
 **Arguments**
 - `a` (ArrayLike): Input array.
-- `axis` (int or sequence of ints, optional): Axis or axes along which to operate. By default, the sum of the flattened array is returned.
-- `keepdims` (bool, optional): If True, the axes which are reduced are left in the result as dimensions with size one.
-- `dtype` (DTypeLike, optional): The type of the returned array and of the accumulator in which the elements are summed.
+- `axis` (int, optional): Pass a single integer to reduce along one axis. With `axis=None` (default), the result is a Python scalar.
+- `keepdims` (bool, optional): With an integer axis, `True` keeps the reduced dimension at size one. Ignored when `axis=None`.
+- `dtype` (DTypeLike, optional): Requested dtype for a single-axis reduction. Ignored when `axis=None`.
 
 **Returns**
 - `ndarray or scalar`: The sum of the elements.
@@ -1942,9 +1942,9 @@ This function multiplies elements in the input array `a`, treating any NaN value
 
 **Arguments**
 - `a` (ArrayLike): Input array.
-- `axis` (int or sequence of ints, optional): Axis or axes along which to operate. By default, the product of the flattened array is returned.
-- `keepdims` (bool, optional): If True, the axes which are reduced are left in the result as dimensions with size one.
-- `dtype` (DTypeLike, optional): The type of the returned array and of the accumulator.
+- `axis` (int, optional): Pass a single integer to reduce along one axis. With `axis=None` (default), the result is a Python scalar.
+- `keepdims` (bool, optional): With an integer axis, `True` keeps the reduced dimension at size one. Ignored when `axis=None`.
+- `dtype` (DTypeLike, optional): Requested dtype for a single-axis reduction. Ignored when `axis=None`.
 
 **Returns**
 - `ndarray or scalar`: The product of the elements, with NaNs treated as 1.
@@ -1976,9 +1976,9 @@ This function adds up elements in the input array `a`, treating any NaN values a
 
 **Arguments**
 - `a` (ArrayLike): Input array.
-- `axis` (int or sequence of ints, optional): Axis or axes along which to operate. By default, the sum of the flattened array is returned.
-- `keepdims` (bool, optional): If True, the axes which are reduced are left in the result as dimensions with size one.
-- `dtype` (DTypeLike, optional): The type of the returned array and of the accumulator.
+- `axis` (int, optional): Pass a single integer to reduce along one axis. With `axis=None` (default), the result is a Python scalar.
+- `keepdims` (bool, optional): With an integer axis, `True` keeps the reduced dimension at size one. Ignored when `axis=None`.
+- `dtype` (DTypeLike, optional): Requested dtype for a single-axis reduction. Ignored when `axis=None`.
 
 **Returns**
 - `ndarray or scalar`: The sum of the elements, with NaNs treated as 0.
@@ -2313,8 +2313,8 @@ The float32 global reduction (`axis=None`) is excluded from the tests because th
 
 **Arguments**
 - `a` (ArrayLike): Input data.
-- `axis` (int, optional): Axis along which to operate. The native binding accepts a single integer axis; by default the flattened input is reduced.
-- `keepdims` (bool, optional): If this is set to True, the axes which are reduced are left in the result as dimensions with size one.
+- `axis` (int, optional): Pass a single integer to reduce along one axis. With `axis=None` (default), the result is a Python scalar.
+- `keepdims` (bool, optional): With an integer axis, `True` keeps the reduced dimension at size one. Ignored when `axis=None`.
 
 **Returns**
 - `ndarray or scalar`: Maximum of `a`.
@@ -2348,8 +2348,8 @@ The int64 global reduction is marked xfail for the `amax`/`amin` entries (it wor
 
 **Arguments**
 - `a` (ArrayLike): Input data.
-- `axis` (int, optional): Axis along which to operate. The native binding accepts a single integer axis; by default the flattened input is reduced.
-- `keepdims` (bool, optional): If this is set to True, the axes which are reduced are left in the result as dimensions with size one.
+- `axis` (int, optional): Pass a single integer to reduce along one axis. With `axis=None` (default), the result is a Python scalar.
+- `keepdims` (bool, optional): With an integer axis, `True` keeps the reduced dimension at size one. Ignored when `axis=None`.
 
 **Returns**
 - `ndarray or scalar`: Maximum of `a`.
@@ -2383,8 +2383,8 @@ This function finds the largest value in the array `a`, skipping any NaN values.
 
 **Arguments**
 - `a` (ArrayLike): Input data.
-- `axis` (int, optional): Axis along which to operate. The native binding accepts a single integer axis; by default the flattened input is reduced.
-- `keepdims` (bool, optional): If this is set to True, the axes which are reduced are left in the result as dimensions with size one.
+- `axis` (int, optional): Pass a single integer to reduce along one axis. With `axis=None` (default), the result is a Python scalar.
+- `keepdims` (bool, optional): With an integer axis, `True` keeps the reduced dimension at size one. Ignored when `axis=None`.
 
 **Returns**
 - `ndarray or scalar`: Maximum of `a`.
@@ -2415,8 +2415,8 @@ This function finds the smallest value in the array `a`, skipping any NaN values
 
 **Arguments**
 - `a` (ArrayLike): Input data.
-- `axis` (int, optional): Axis along which to operate. The native binding accepts a single integer axis; by default the flattened input is reduced.
-- `keepdims` (bool, optional): If this is set to True, the axes which are reduced are left in the result as dimensions with size one.
+- `axis` (int, optional): Pass a single integer to reduce along one axis. With `axis=None` (default), the result is a Python scalar.
+- `keepdims` (bool, optional): With an integer axis, `True` keeps the reduced dimension at size one. Ignored when `axis=None`.
 
 **Returns**
 - `ndarray or scalar`: Minimum of `a`.
@@ -2449,8 +2449,8 @@ The float32 global reduction (`axis=None`) is excluded from the tests because th
 
 **Arguments**
 - `a` (ArrayLike): Input data.
-- `axis` (int, optional): Axis along which to operate. The native binding accepts a single integer axis; by default the flattened input is reduced.
-- `keepdims` (bool, optional): If this is set to True, the axes which are reduced are left in the result as dimensions with size one.
+- `axis` (int, optional): Pass a single integer to reduce along one axis. With `axis=None` (default), the result is a Python scalar.
+- `keepdims` (bool, optional): With an integer axis, `True` keeps the reduced dimension at size one. Ignored when `axis=None`.
 
 **Returns**
 - `ndarray or scalar`: Minimum of `a`.
@@ -2484,8 +2484,8 @@ The int64 global reduction is marked xfail for the `amax`/`amin` entries (it wor
 
 **Arguments**
 - `a` (ArrayLike): Input data.
-- `axis` (int, optional): Axis along which to operate. The native binding accepts a single integer axis; by default the flattened input is reduced.
-- `keepdims` (bool, optional): If this is set to True, the axes which are reduced are left in the result as dimensions with size one.
+- `axis` (int, optional): Pass a single integer to reduce along one axis. With `axis=None` (default), the result is a Python scalar.
+- `keepdims` (bool, optional): With an integer axis, `True` keeps the reduced dimension at size one. Ignored when `axis=None`.
 
 **Returns**
 - `ndarray or scalar`: Minimum of `a`.
